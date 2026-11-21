@@ -47,8 +47,8 @@ for (const size of sizeArg.split(',')) {
   };
   const shot = async (name) => {
     const a = await audit(page);
-    const file = path.join(outDir, `${size}-${name}.png`);
-    await page.screenshot({ path: file });
+    const file = path.join(outDir, `${size}-${name}.jpg`);
+    await page.screenshot({ path: file, type: 'jpeg', quality: 82 });
     out.screens.push({ size, name, file, ...a });
     check(`${size} ${name}: no overlaps, nothing off screen or clipped, targets 40 px`, !a.overlaps.length && !a.off.length && !a.clipped.length && !a.small.length && a.sheetFits, a);
   };
@@ -74,7 +74,7 @@ for (const size of sizeArg.split(',')) {
     const card = await page.evaluate(() => { const c = document.querySelector('[data-qa="friend"]'); return c ? c.textContent : null; });
     check(`${size} a friend card shows the username, handicap and rounds`, /Ana_1/.test(card || '') && /Handicap 8\.4/.test(card || '') && /14 rounds played/.test(card || ''), card);
     const el = await page.$('[data-qa="friend"]');
-    if (el) await el.screenshot({ path: path.join(outDir, `${size}-friend-card.png`) });
+    if (el) await el.screenshot({ path: path.join(outDir, `${size}-friend-card.jpg`), type: 'jpeg', quality: 82 });
     // Add by username: unknown, then a name that had asked you (accepted at once).
     const typeName = async (name) => { const r = await page.evaluate(() => { const i = document.getElementById('f-name'); i.scrollIntoView({ block: 'center' }); const q = i.getBoundingClientRect(); return { x: q.x + 20, y: q.y + q.height / 2 }; }); await pointer.tap(r.x, r.y); await page.keyboard.type(name, { delay: 20 }); await tapText('Add'); };
     await typeName('nobody_here');
@@ -118,7 +118,7 @@ for (const size of sizeArg.split(',')) {
     const trails = await page.evaluate(() => window.__fw.app.world.ghostTrails.count());
     check(`${size} the ghost's shots are drawn on the hole`, trails > 0, trails);
     check(`${size} the lower third shows the ghost's score here`, await waitFor(() => /Ana_1 \(ghost\)/.test((document.querySelector('.shotcard') || {}).textContent || ''), null, 15000));
-    await page.screenshot({ path: path.join(outDir, `${size}-race-hole1.png`) });
+    await page.screenshot({ path: path.join(outDir, `${size}-race-hole1.jpg`), type: 'jpeg', quality: 82 });
     await page.evaluate(() => window.__fw.game.quit());
   } catch (e) { check(`${size} ran without an exception`, false, e.message.split('\n')[0]); }
   check(`${size} no console errors`, errors.length === 0, errors.slice(0, 3).map((e) => e.text.slice(0, 200)));

@@ -57,8 +57,8 @@ for (const size of sizeArg.split(',')) {
   const tapText = async (text, starts = false) => { if (!(await tapAt(await find(text, starts)))) throw new Error(`no button "${text}"`); };
   const shot = async (name) => {
     const a = await layoutAudit(page);
-    const file = path.join(outDir, `${size}-${name}.png`);
-    await page.screenshot({ path: file });
+    const file = path.join(outDir, `${size}-${name}.jpg`);
+    await page.screenshot({ path: file, type: 'jpeg', quality: 82 });
     out.screens.push({ size, name, file, ...a });
     check(`${size} ${name}: no overlaps, nothing off screen or clipped, targets 40 px`, !a.overlaps.length && !a.off.length && !a.clipped.length && !a.small.length && a.sheetFits, a);
   };
@@ -226,7 +226,7 @@ for (const size of sizeArg.split(',')) {
       const cond = majorConditions(wk.week);
       check(`${size} the major round plays the week's conditions over 18 holes with Ana_1's trails`, rd.major && rd.holes === 18 && rd.trails > 0 && cond.seed === rd.seed && cond.tod === rd.tod && cond.pins === rd.pins && cond.wind === rd.wind && cond.firm === rd.firm, { rd, cond });
       check(`${size} the lower third shows Ana_1's ghost score`, await waitFor(() => /Ana_1 \(ghost\)/.test((document.querySelector('.shotcard') || {}).textContent || ''), null, 15000));
-      await page.screenshot({ path: path.join(outDir, `${size}-major-race-hole1.png`) });
+      await page.screenshot({ path: path.join(outDir, `${size}-major-race-hole1.jpg`), type: 'jpeg', quality: 82 });
       await page.evaluate(() => window.__fw.game.quit());
       await page.waitForTimeout(800);
       check(`${size} a round quit before the end uses no attempt`, await page.evaluate((w) => !window.__fw.app.demoCloud.fake.tables.fairway_major_entries.some((e) => e.week === w && e.display_name === 'Casey_9'), wk.week));

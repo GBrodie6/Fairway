@@ -1,0 +1,666 @@
+{
+ "checks": [
+  {
+   "name": "390x844 #friend link before sign-in offers sign-in",
+   "pass": true
+  },
+  {
+   "name": "390x844 demo players ready and signed in",
+   "pass": true,
+   "detail": {
+    "data": {
+     "me": "Casey_9",
+     "friends": [
+      "Ana_1",
+      "BenG"
+     ],
+     "incoming": [
+      "Mo_park"
+     ],
+     "outgoing": [
+      "Jules"
+     ],
+     "ghostCourse": "parkland"
+    }
+   }
+  },
+  {
+   "name": "390x844 #friend prompt after sign-in",
+   "pass": true
+  },
+  {
+   "name": "390x844 invite-prompt: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 2,
+    "H": 844
+   }
+  },
+  {
+   "name": "390x844 the prompt's Add friend sends (already asked)",
+   "pass": true
+  },
+  {
+   "name": "390x844 Friends lists requests, sent and friends",
+   "pass": true
+  },
+  {
+   "name": "390x844 friends: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 16,
+    "H": 844
+   }
+  },
+  {
+   "name": "390x844 a friend card shows the username, handicap and rounds",
+   "pass": true,
+   "detail": "Ana_1Handicap 8.414 rounds playedChallengeRemove"
+  },
+  {
+   "name": "390x844 an unknown username gets a plain message",
+   "pass": true,
+   "detail": "No player has that username."
+  },
+  {
+   "name": "390x844 adding a player who had asked you accepts (names without case)",
+   "pass": true,
+   "detail": "FriendsAdd a friend by usernameAddCopy my invite linkRefreshMo_park had asked you too: you are now friends.RequestsNo requests right now.JulesWaiting for an answerYour friends (3)Ana_1Handicap 8.414 rounds playedChallengeRemoveBenGHandicap +1.231 rounds playedChallengeRemoveMo_parkNo handicap yet0 r"
+  },
+  {
+   "name": "390x844 Remove asks first",
+   "pass": true
+  },
+  {
+   "name": "390x844 remove-confirm: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 2,
+    "H": 844
+   }
+  },
+  {
+   "name": "390x844 Remove removes",
+   "pass": true
+  },
+  {
+   "name": "390x844 Copy my invite link copies #friend=<username>",
+   "pass": true,
+   "detail": "http://127.0.0.1:46145/#friend=casey_9"
+  },
+  {
+   "name": "390x844 offline: plain message",
+   "pass": true,
+   "detail": "You are offline. Friends need a connection, and nothing was saved to send later."
+  },
+  {
+   "name": "390x844 offline: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 12,
+    "H": 844
+   }
+  },
+  {
+   "name": "390x844 Profile has Friends",
+   "pass": true
+  },
+  {
+   "name": "390x844 the challenge screen opens",
+   "pass": true
+  },
+  {
+   "name": "390x844 challenge: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 18,
+    "H": 844
+   }
+  },
+  {
+   "name": "390x844 the race starts on parkland",
+   "pass": true
+  },
+  {
+   "name": "390x844 the ghost's shots are drawn on the hole",
+   "pass": true,
+   "detail": 10
+  },
+  {
+   "name": "390x844 the lower third shows the ghost's score here",
+   "pass": true
+  },
+  {
+   "name": "390x844 no console errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "844x390 #friend link before sign-in offers sign-in",
+   "pass": true
+  },
+  {
+   "name": "844x390 demo players ready and signed in",
+   "pass": true,
+   "detail": {
+    "data": {
+     "me": "Casey_9",
+     "friends": [
+      "Ana_1",
+      "BenG"
+     ],
+     "incoming": [
+      "Mo_park"
+     ],
+     "outgoing": [
+      "Jules"
+     ],
+     "ghostCourse": "parkland"
+    }
+   }
+  },
+  {
+   "name": "844x390 #friend prompt after sign-in",
+   "pass": true
+  },
+  {
+   "name": "844x390 invite-prompt: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 2,
+    "H": 390
+   }
+  },
+  {
+   "name": "844x390 the prompt's Add friend sends (already asked)",
+   "pass": true
+  },
+  {
+   "name": "844x390 Friends lists requests, sent and friends",
+   "pass": true
+  },
+  {
+   "name": "844x390 friends: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 16,
+    "H": 390
+   }
+  },
+  {
+   "name": "844x390 a friend card shows the username, handicap and rounds",
+   "pass": true,
+   "detail": "Ana_1Handicap 8.414 rounds playedChallengeRemove"
+  },
+  {
+   "name": "844x390 an unknown username gets a plain message",
+   "pass": true,
+   "detail": "No player has that username."
+  },
+  {
+   "name": "844x390 adding a player who had asked you accepts (names without case)",
+   "pass": true,
+   "detail": "FriendsAdd a friend by usernameAddCopy my invite linkRefreshMo_park had asked you too: you are now friends.RequestsNo requests right now.JulesWaiting for an answerYour friends (3)Ana_1Handicap 8.414 rounds playedChallengeRemoveBenGHandicap +1.231 rounds playedChallengeRemoveMo_parkNo handicap yet0 r"
+  },
+  {
+   "name": "844x390 Remove asks first",
+   "pass": true
+  },
+  {
+   "name": "844x390 remove-confirm: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 2,
+    "H": 390
+   }
+  },
+  {
+   "name": "844x390 Remove removes",
+   "pass": true
+  },
+  {
+   "name": "844x390 Copy my invite link copies #friend=<username>",
+   "pass": true,
+   "detail": "http://127.0.0.1:46145/#friend=casey_9"
+  },
+  {
+   "name": "844x390 offline: plain message",
+   "pass": true,
+   "detail": "You are offline. Friends need a connection, and nothing was saved to send later."
+  },
+  {
+   "name": "844x390 offline: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 12,
+    "H": 390
+   }
+  },
+  {
+   "name": "844x390 Profile has Friends",
+   "pass": true
+  },
+  {
+   "name": "844x390 the challenge screen opens",
+   "pass": true
+  },
+  {
+   "name": "844x390 challenge: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 18,
+    "H": 390
+   }
+  },
+  {
+   "name": "844x390 the race starts on parkland",
+   "pass": true
+  },
+  {
+   "name": "844x390 the ghost's shots are drawn on the hole",
+   "pass": true,
+   "detail": 10
+  },
+  {
+   "name": "844x390 the lower third shows the ghost's score here",
+   "pass": true
+  },
+  {
+   "name": "844x390 no console errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "1920x1080 #friend link before sign-in offers sign-in",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 demo players ready and signed in",
+   "pass": true,
+   "detail": {
+    "data": {
+     "me": "Casey_9",
+     "friends": [
+      "Ana_1",
+      "BenG"
+     ],
+     "incoming": [
+      "Mo_park"
+     ],
+     "outgoing": [
+      "Jules"
+     ],
+     "ghostCourse": "parkland"
+    }
+   }
+  },
+  {
+   "name": "1920x1080 #friend prompt after sign-in",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 invite-prompt: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 2,
+    "H": 1080
+   }
+  },
+  {
+   "name": "1920x1080 the prompt's Add friend sends (already asked)",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 Friends lists requests, sent and friends",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 friends: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 16,
+    "H": 1080
+   }
+  },
+  {
+   "name": "1920x1080 a friend card shows the username, handicap and rounds",
+   "pass": true,
+   "detail": "Ana_1Handicap 8.414 rounds playedChallengeRemove"
+  },
+  {
+   "name": "1920x1080 an unknown username gets a plain message",
+   "pass": true,
+   "detail": "No player has that username."
+  },
+  {
+   "name": "1920x1080 adding a player who had asked you accepts (names without case)",
+   "pass": true,
+   "detail": "FriendsAdd a friend by usernameAddCopy my invite linkRefreshMo_park had asked you too: you are now friends.RequestsNo requests right now.JulesWaiting for an answerYour friends (3)Ana_1Handicap 8.414 rounds playedChallengeRemoveBenGHandicap +1.231 rounds playedChallengeRemoveMo_parkNo handicap yet0 r"
+  },
+  {
+   "name": "1920x1080 Remove asks first",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 remove-confirm: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 2,
+    "H": 1080
+   }
+  },
+  {
+   "name": "1920x1080 Remove removes",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 Copy my invite link copies #friend=<username>",
+   "pass": true,
+   "detail": "http://127.0.0.1:46145/#friend=casey_9"
+  },
+  {
+   "name": "1920x1080 offline: plain message",
+   "pass": true,
+   "detail": "You are offline. Friends need a connection, and nothing was saved to send later."
+  },
+  {
+   "name": "1920x1080 offline: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 12,
+    "H": 1080
+   }
+  },
+  {
+   "name": "1920x1080 Profile has Friends",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 the challenge screen opens",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 challenge: no overlaps, nothing off screen or clipped, targets 40 px",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "off": [],
+    "clipped": [],
+    "small": [],
+    "sheetFits": true,
+    "controls": 18,
+    "H": 1080
+   }
+  },
+  {
+   "name": "1920x1080 the race starts on parkland",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 the ghost's shots are drawn on the hole",
+   "pass": true,
+   "detail": 10
+  },
+  {
+   "name": "1920x1080 the lower third shows the ghost's score here",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 no console errors",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "screens": [
+  {
+   "size": "390x844",
+   "name": "invite-prompt",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/390x844-invite-prompt.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 2,
+   "H": 844
+  },
+  {
+   "size": "390x844",
+   "name": "friends",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/390x844-friends.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 16,
+   "H": 844
+  },
+  {
+   "size": "390x844",
+   "name": "remove-confirm",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/390x844-remove-confirm.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 2,
+   "H": 844
+  },
+  {
+   "size": "390x844",
+   "name": "offline",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/390x844-offline.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 12,
+   "H": 844
+  },
+  {
+   "size": "390x844",
+   "name": "challenge",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/390x844-challenge.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 18,
+   "H": 844
+  },
+  {
+   "size": "844x390",
+   "name": "invite-prompt",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/844x390-invite-prompt.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 2,
+   "H": 390
+  },
+  {
+   "size": "844x390",
+   "name": "friends",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/844x390-friends.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 16,
+   "H": 390
+  },
+  {
+   "size": "844x390",
+   "name": "remove-confirm",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/844x390-remove-confirm.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 2,
+   "H": 390
+  },
+  {
+   "size": "844x390",
+   "name": "offline",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/844x390-offline.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 12,
+   "H": 390
+  },
+  {
+   "size": "844x390",
+   "name": "challenge",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/844x390-challenge.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 18,
+   "H": 390
+  },
+  {
+   "size": "1920x1080",
+   "name": "invite-prompt",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/1920x1080-invite-prompt.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 2,
+   "H": 1080
+  },
+  {
+   "size": "1920x1080",
+   "name": "friends",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/1920x1080-friends.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 16,
+   "H": 1080
+  },
+  {
+   "size": "1920x1080",
+   "name": "remove-confirm",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/1920x1080-remove-confirm.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 2,
+   "H": 1080
+  },
+  {
+   "size": "1920x1080",
+   "name": "offline",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/1920x1080-offline.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 12,
+   "H": 1080
+  },
+  {
+   "size": "1920x1080",
+   "name": "challenge",
+   "file": "/home/user/Fairway/qa/proof/friends/p1/1920x1080-challenge.jpg",
+   "overlaps": [],
+   "off": [],
+   "clipped": [],
+   "small": [],
+   "sheetFits": true,
+   "controls": 18,
+   "H": 1080
+  }
+ ]
+}
