@@ -70,6 +70,13 @@ export function mergeSaves(a, b) {
   }
   // Handicap: the record with more rounds counted (each round counts once, on one device).
   if (a.handicap || b.handicap) out.handicap = ((a.handicap && a.handicap.total) || 0) >= ((b.handicap && b.handicap.total) || 0) ? a.handicap : b.handicap;
+  // The weekly major: the same week keeps the higher attempt count and the better best.
+  if (a.major || b.major) {
+    const ma = a.major, mb = b.major;
+    out.major = !ma ? mb : !mb ? ma : ma.week !== mb.week ? (ma.week > mb.week ? ma : mb) : { ...ma, attempts: Math.max(ma.attempts || 0, mb.attempts || 0), best: [ma.best, mb.best].filter(Number.isFinite).reduce((x, y) => Math.min(x, y), Infinity) };
+    if (out.major && !Number.isFinite(out.major.best)) out.major = { ...out.major, best: null };
+  }
+  if (a.majorTitles || b.majorTitles) out.majorTitles = { ...(b.majorTitles || {}), ...(a.majorTitles || {}) };
   out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
   return out;
 }

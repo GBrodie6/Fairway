@@ -62,6 +62,9 @@ export function installHooks(app) {
     // ?cloud=demo only: players, friend links, ratings and ghosts in the in-memory stand-in,
     // and this tab signed in as a verified player (tools/demoSocial.js).
     async demoSocial(opts) { if (!app.demoCloud) return { error: 'not demo' }; const m = await import('./demoSocial.js'); return m.seedDemoSocial(app, opts); },
+    // The weekly major in demo mode, after demoSocial: this week's board, last week's results
+    // and a friend's major ghost (tools/demoMajor.js).
+    async demoMajor(opts) { if (!app.demoCloud || !app.demoCloud.major) return { error: 'not demo' }; const m = await import('./demoMajor.js'); return m.seedDemoMajor(app, opts); },
     // The other holes drawn around this one (render/scenery.js), or null when off.
     sceneryStats() { const w = app.world; return w && w.scenery ? { ...w.scenery.stats(), buildMs: +w.sceneryMs.toFixed(1), outerMs: +(w.terrainView.outerMs || 0).toFixed(1) } : null; },
     // Screen boxes for the layout check: every visible HUD control, the ball, the swing zone,

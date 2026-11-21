@@ -74,6 +74,7 @@ export function createScreens(root, { app, game, settings, ui, save }) {
         big('Range', 'Practice ground and drills', () => (app.openRange ? app.openRange() : startRange())),
         screens.registry.create ? big('Create', 'Make a hole, test it, share it', () => screens.registry.create()) : null,
         screens.registry.daily ? big('Daily', claim ? `Today's challenge. ${claim} quest${claim === 1 ? '' : 's'} to claim` : 'Challenge, quests, this week', () => screens.registry.daily()) : null,
+        app.majorTile ? app.majorTile() : null,
         screens.registry.profile ? big('Profile', pts ? `${pts} skill point${pts === 1 ? '' : 's'} to spend` : 'Golfer, gear, achievements', () => screens.registry.profile()) : null,
         h('div', { class: 'grid2' },
           screens.registry.friends ? btn('Friends', () => screens.registry.friends()) : null,
@@ -81,6 +82,9 @@ export function createScreens(root, { app, game, settings, ui, save }) {
           screens.registry.settings ? btn('Settings', () => screens.registry.settings(), 'btn span2') : null)),
     );
   }, { modal: true });
+  // The weekly major tile fills in once this week is known.
+  const menuShow = screens.menu;
+  screens.menu = () => { menuShow(); if (app.refreshMajorTile) app.refreshMajorTile(); };
 
   // --- quick round setup ---
   const setupState = { courseId: COURSES[0].id, holes: 9, mode: 'stroke', tod: 'morning', rival: false, players: 1, as: null, rivalPro: null };

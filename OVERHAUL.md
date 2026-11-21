@@ -1272,3 +1272,66 @@ friend's card shows that handicap and rounds.
   the 9 or 18 holes played). A finished round's net uses the index from before that round.
 - Friend challenges: Gross or Net (Net needs a handicap for both players); the result always
   shows both.
+
+## Friends 3: the weekly major
+
+The database was ready (no SQL from this side). The contract the game follows (`net/major.js`):
+
+- The server owns the week. `fairway_major_info()` returns { week, seconds_left } (weeks like
+  2026-W47, turning Monday 12:00 AM Eastern) and the game trusts it; `fairway_current_week()`
+  returns the week alone. The week read last is remembered on the device with the time it was
+  read, so a round can be started and finished offline while that week lasts.
+- `fairway_major_submit(p_holes)`: exactly 18 whole numbers from 1 to 12 (checked before
+  sending; a hole is capped at par plus 5, so a finished card always fits). The server keeps the
+  best round, allows 3 attempts a week and returns { week, gross, attempts }.
+- `fairway_major_entries` is read with named columns only (week, display_name, gross, holes,
+  attempts, created_at), never `select *` and never user_id. `fairway_major_results` (week,
+  place, display_name, gross, created_at) holds the top 10 of each finished week.
+- `fairway_major_finalize(p_week)`: when the app opens and finds last week with entries but no
+  results, it asks the server to fill them (once; the first player to open the app does it).
+- Errors come back plain: no attempts left this week, bad round, week not finished, not
+  allowed, and the friends ones.
+
+The week (`game/major.js`, pure; `tests/major.test.js`):
+
+- The course rotates through all 7 built-in courses: weeks since 2024-W01, modulo 7, in the
+  course list's order (2026-W47 is Alpine, 2026-W48 Tropical).
+- The conditions come from the week string alone through the seeded generator
+  (`core/rng.js`, seeded by a hash of `fairway-major:<week>`, never Math.random): the time of
+  day (dawn, morning, midday, golden hour or dusk), the wind band (calm, moderate or breezy: a
+  part of the course's own wind range), the pin set (one of 4), the firmness (the existing
+  course-conditions multiplier, 0.90 to 1.25 in 0.05 steps) and the round seed behind each
+  hole's wind. The test fixes the outputs for 2026-W47, 2026-W48, 2027-W01 and 2020-W53, and
+  fails if Math.random is touched.
+- Everyone plays the same 18 holes from the 1st, through the real game, every shot allowed and
+  any bag. A round counts only if it is finished; quitting uses no attempt.
+
+On screen (`ui/majorUi.js`):
+
+- The main menu's Weekly major tile: the course, attempts left of 3 (less any round waiting to
+  be sent), your best and your rank this week, and the time left.
+- The major screen: the course and par, the week's conditions in words, Play this week's round,
+  Race a friend's ghost (a friend's major round this week as violet trails, one of your 3
+  attempts), the leaderboard, titles and rewards, and the note that scores are reported by the
+  game and are not cheat-proof. Guests and accounts made outside the game are asked to sign in
+  with a game account; builds without cloud sync say so.
+- After a major round: it is submitted and the round-end screen shows the gross, the attempt,
+  your best this week and your place, with a share card (a canvas image: the week, course,
+  score, to par, place and username; Share uses the system share sheet where there is one and
+  copies the text otherwise, and Save image downloads it). Offline the round is queued on the
+  device and sent when back online; if the week ended before it could be sent, it is dropped
+  with a plain message. If the week turned while the round was being played, it is not sent.
+- The leaderboard: Everyone (this week's top 50 by gross, then the earliest), Friends (yours
+  and your friends' rounds this week) and Last week (the top 10 from the results), each with
+  your rank and each name's best title.
+- Titles from finished weeks (`earnedTitles`): Champion (1st), Top 3, Top 10 and Played (any
+  finished week with an entry and no top 10 place). Each gives a cosmetic shot tracer (in the
+  Locker), an emblem frame and a profile banner, all cosmetic (`game/cosmetics.js`): they
+  never change the ball. Profile shows the best title and wears the frame and banner chosen.
+- Friends' major ghosts: every finished major round is also saved as a ghost (kind 'major',
+  key the week) if it is your best that week, so friends can race it.
+
+Privacy: the privacy page and the in-game privacy text say the weekly major leaderboard shows
+your username and your scores, and that scores are not cheat-proof. Delete my data removes
+your friends, ghosts and rating (Friends 1); major entries and results are read only from the
+game, so whether the server removes them with the account is checked in the live test below.

@@ -25,6 +25,7 @@ import { installLevels } from './ui/levelsUi.js';
 import { installControls } from './ui/controlsUi.js';
 import { installSocial } from './ui/socialUi.js';
 import { installHandicap } from './ui/handicapUi.js';
+import { installMajor } from './ui/majorUi.js';
 import { createAudio } from './audio/audio.js';
 import { saveSettings } from './core/settings.js';
 
@@ -102,6 +103,7 @@ async function boot() {
   installControls(app, app.ui);
   installHandicap(app, app.ui);
   installSocial(app, app.ui);
+  installMajor(app, app.ui);
   app.audio.attach(app.game, () => app.world);
   // Browsers only allow audio after a user gesture.
   for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => app.audio.unlock(), { passive: true });

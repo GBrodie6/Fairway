@@ -18,6 +18,20 @@ export const COSMETICS = [
   { id: 'trail-mint', kind: 'trail', name: 'Mint', color: '#9ff5c8', source: 'feat', feat: 'pured-250' },
   { id: 'trail-violet', kind: 'trail', name: 'Violet', color: '#cfa8ff', source: 'feat', feat: 'campaign-complete' },
   { id: 'trail-sky', kind: 'trail', name: 'Sky', color: '#9fd0ff', source: 'feat', feat: 'par-train-9' },
+  // Weekly major rewards (game/major.js, MAJOR_TITLES): a tracer, an emblem frame and a profile
+  // banner for each title, earned from placings in finished weeks.
+  { id: 'trail-major-champion', kind: 'trail', name: 'Champion gold', color: '#ffcf4a', source: 'major', title: 'champion' },
+  { id: 'trail-major-top3', kind: 'trail', name: 'Podium silver', color: '#dfe8f0', source: 'major', title: 'top3' },
+  { id: 'trail-major-top10', kind: 'trail', name: 'Top ten bronze', color: '#e3a06b', source: 'major', title: 'top10' },
+  { id: 'trail-major-played', kind: 'trail', name: 'Major green', color: '#7fe0a0', source: 'major', title: 'played' },
+  { id: 'frame-champion', kind: 'frame', name: 'Champion frame', color: '#ffcf4a', source: 'major', title: 'champion' },
+  { id: 'frame-top3', kind: 'frame', name: 'Podium frame', color: '#dfe8f0', source: 'major', title: 'top3' },
+  { id: 'frame-top10', kind: 'frame', name: 'Top ten frame', color: '#e3a06b', source: 'major', title: 'top10' },
+  { id: 'frame-played', kind: 'frame', name: 'Major frame', color: '#7fe0a0', source: 'major', title: 'played' },
+  { id: 'banner-champion', kind: 'banner', name: 'Champion banner', color: '#ffcf4a', source: 'major', title: 'champion' },
+  { id: 'banner-top3', kind: 'banner', name: 'Podium banner', color: '#dfe8f0', source: 'major', title: 'top3' },
+  { id: 'banner-top10', kind: 'banner', name: 'Top ten banner', color: '#e3a06b', source: 'major', title: 'top10' },
+  { id: 'banner-played', kind: 'banner', name: 'Major banner', color: '#7fe0a0', source: 'major', title: 'played' },
 ];
 export const cosmeticById = (id) => COSMETICS.find((c) => c.id === id) || null;
 export const DEFAULT_COSMETICS = { owned: COSMETICS.filter((c) => c.source === 'default').map((c) => c.id), ball: 'ball-white', trail: 'trail-warm' };
@@ -29,7 +43,10 @@ export function sanitizeCosmetics(c, playerBall) {
   const fromColor = playerBall ? COSMETICS.find((x) => x.kind === 'ball' && x.color.toLowerCase() === String(playerBall).toLowerCase()) : null;
   const ball = c && owned.has(c.ball) ? c.ball : fromColor && owned.has(fromColor.id) ? fromColor.id : DEFAULT_COSMETICS.ball;
   const trail = c && owned.has(c.trail) ? c.trail : DEFAULT_COSMETICS.trail;
-  return { owned: [...owned], ball, trail };
+  // An emblem frame and a profile banner (weekly major rewards); none until one is earned.
+  const frame = c && owned.has(c.frame) && cosmeticById(c.frame).kind === 'frame' ? c.frame : null;
+  const banner = c && owned.has(c.banner) && cosmeticById(c.banner).kind === 'banner' ? c.banner : null;
+  return { owned: [...owned], ball, trail, frame, banner };
 }
 export const grantCosmetic = (c, id) => (cosmeticById(id) && !c.owned.includes(id) ? { ...c, owned: [...c.owned, id] } : c);
 export function equipCosmetic(c, id) {

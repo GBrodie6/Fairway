@@ -698,3 +698,18 @@ html.desk.padbar-on .sheet.editor .lvcanvas { height: min(calc((100vh - 90px - 6
 /* The controller's swing hint sits beside the narrow box (not over it). */
 .padmode .swingzone.boxmode .padzonehint { left: calc(100% + 10px); right: auto; top: 30px; bottom: auto; transform: none; white-space: normal; width: 150px; text-align: left; }
 .padmode.lefty .swingzone.boxmode .padzonehint { left: auto; right: calc(100% + 10px); text-align: right; }
+/* The weekly major: the menu tile, the course card, the result, titles on the board, the share card. */
+.major-tile small { white-space: normal; }
+.majorcard { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.majorresult { margin: 8px 0; }
+.majorresult .grid2 { margin-top: 6px; }
+.list .item.mine { outline: 1px solid var(--accent); border-radius: 8px; }
+.ttl { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 9px; font-size: 11px; font-weight: 700; vertical-align: middle; color: #12200f; background: #7fe0a0; }
+.ttl.ttl-champion { background: #ffcf4a; }
+.ttl.ttl-top3 { background: #dfe8f0; }
+.ttl.ttl-top10 { background: #e3a06b; }
+.mtcard { display: flex; flex-direction: column; gap: 6px; text-align: left; margin: 10px 0; }
+.sharecard { display: flex; justify-content: center; margin: 8px 0; }
+.fun .swatch i.frame { width: 26px; height: 26px; border-radius: 8px; border: 4px solid; background: transparent; }
+.fun .swatch i.banner { width: 44px; height: 16px; border-radius: 4px; }
+/* end of the weekly major */

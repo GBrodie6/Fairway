@@ -9,6 +9,7 @@ import { fmtToPar } from './format.js';
 import { createSupabase, cloudConfig, messageFor } from '../net/supabase.js';
 import { createFakeSupabase } from '../net/fakeSupabase.js';
 import { installFakeSocial } from '../net/fakeSocial.js';
+import { installFakeMajor } from '../net/fakeMajor.js';
 import { createSync, cloudPayload } from '../net/sync.js';
 import { RPCS } from '../net/tables.js';
 import {
@@ -29,7 +30,7 @@ export const PRIVACY_TEXT = [
   'On this device: your settings and your game progress, in the browser\'s local storage.',
   'If you make an account: a username you choose, your password (kept by our database host as a one-way hash, never readable), and your game data (progress, gear, scores), so you can play on other devices. There is no email address on an account.',
   'Sign-up shows a picture of 5 digits to keep robots out. Your answer is checked once and not kept.',
-  'Leaderboards show your username and your scores to other players.',
+  'Leaderboards, including the weekly major, show your username and your scores to other players.',
   'Friends: you add friends by username, and there is no chat. Friends can see your username, your handicap, the rounds you have played and your saved round ghosts (the shots of your best rounds, which they can race).',
   'There are no ads, no tracking, no analytics, and nothing is sold or shared.',
   'Delete my data removes everything: your account, your friends, your ghosts, your handicap, your cloud data, and everything on this device. It cannot be undone.',
@@ -44,7 +45,8 @@ export function installAccount(app, ui) {
   if (demo) {
     const fake = createFakeSupabase();
     const social = installFakeSocial(fake);
-    app.demoCloud = { fake, social };
+    const major = installFakeMajor(fake);
+    app.demoCloud = { fake, social, major };
     client = createSupabase({ url: 'https://demo.invalid', anonKey: 'demo', fetchImpl: fake.fetch, storage: st });
   } else client = createSupabase({ url: cfg.url, anonKey: cfg.anonKey, storage: st });
   const sync = createSync({

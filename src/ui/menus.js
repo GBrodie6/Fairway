@@ -91,6 +91,8 @@ export function installMenus(app, ui) {
   // Campaign events use the golfer's unlocks; everywhere else has every shot unless the
   // setting asks for the Campaign's unlocks there too.
   app.shotAllowed = (id, round) => {
+    // The weekly major allows every shot.
+    if (app.isMajorRound && app.isMajorRound(round)) return true;
     const campaign = !!(round && round.eventId && eventById(round.eventId));
     return campaign || !app.settings.allShotsQuickPlay ? shotUnlocked(save.profile, id) : true;
   };

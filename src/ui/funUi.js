@@ -104,7 +104,7 @@ export function installFun(app, ui) {
       const section = (kind, title) => h('div', {}, h('h3', { class: 'h small', text: title }),
         h('div', { class: 'swatches' }, ...COSMETICS.filter((x) => x.kind === kind).map((x) => {
           const own = c.owned.includes(x.id), on = c[kind] === x.id;
-          const how = x.source === 'season' ? `Season tier ${x.tier}` : x.source === 'feat' ? `Achievement: ${(ACHIEVEMENTS.find((a) => a.id === x.feat) || {}).name}` : '';
+          const how = x.source === 'season' ? `Season tier ${x.tier}` : x.source === 'feat' ? `Achievement: ${(ACHIEVEMENTS.find((a) => a.id === x.feat) || {}).name}` : x.source === 'major' ? `Weekly major: ${x.title === 'played' ? 'play a week' : x.title === 'champion' ? 'win a week' : x.title === 'top3' ? 'finish in the top 3' : 'finish in the top 10'}` : '';
           return h('button', { class: `swatch${on ? ' on' : ''}${own ? '' : ' locked'}`, type: 'button', disabled: !own, 'aria-pressed': on ? 'true' : 'false', 'aria-label': `${x.name}${own ? '' : `, locked. ${how}`}`, onclick: () => { app.updateSave((s) => { const nc = equipCosmetic(s.cosmetics, x.id); return { ...s, cosmetics: nc, player: kind === 'ball' ? { ...s.player, ball: x.color } : s.player }; }, 'cosmetic'); if (app.applyCosmetics) app.applyCosmetics(); lockerScreen(); } },
             h('i', { class: kind, style: { background: x.color } }), h('span', { class: 'small', text: x.name }), own ? null : h('span', { class: 'muted tiny', text: how }));
         })));
