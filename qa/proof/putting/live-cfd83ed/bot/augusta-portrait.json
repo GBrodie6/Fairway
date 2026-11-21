@@ -1,0 +1,240 @@
+{
+ "course": "augusta",
+ "view": "portrait",
+ "holes": 2,
+ "tier": "low",
+ "scale": 0.6,
+ "timescale": 4,
+ "mode": "stroke",
+ "software": true,
+ "input": "touch",
+ "started": "2026-11-21T12:12:54.331Z",
+ "shots": [
+  {
+   "hole": 17,
+   "club": "DR",
+   "shot": "full",
+   "lie": "Tee",
+   "before": 405.09,
+   "after": 171.58,
+   "ideal": 0.932,
+   "power": 0.993,
+   "tempo": "Good, a little slow",
+   "ratio": 2.47,
+   "read": null,
+   "result": "Hole 17Par 4  450 yd",
+   "sec": 50
+  },
+  {
+   "hole": 17,
+   "club": "W5",
+   "shot": "full",
+   "lie": "Fairway",
+   "before": 171.58,
+   "after": 4.84,
+   "ideal": 0.872,
+   "power": 0.827,
+   "tempo": "Perfect",
+   "ratio": 2.9,
+   "read": null,
+   "result": "Hole 17Par 4  450 yd",
+   "sec": 43.1
+  },
+  {
+   "hole": 17,
+   "club": "PT",
+   "shot": "putt",
+   "lie": "Green",
+   "before": 4.84,
+   "after": 4.84,
+   "ideal": 0.69,
+   "power": 0.695,
+   "tempo": "Good, a little quick",
+   "ratio": 3.53,
+   "read": {
+    "drags": 3,
+    "taps": 0,
+    "leftDeg": 0,
+    "breakM": -0.53
+   },
+   "result": "Birdie3 strokes",
+   "sec": 40.7
+  },
+  {
+   "hole": 18,
+   "club": "DR",
+   "shot": "full",
+   "lie": "Tee",
+   "before": 417.45,
+   "after": 206.1,
+   "ideal": 0.932,
+   "power": 0.942,
+   "tempo": "Good, a little quick",
+   "ratio": 3.96,
+   "read": null,
+   "result": "Hole 18Par 4  465 yd",
+   "sec": 43.6
+  },
+  {
+   "hole": 18,
+   "club": "W3",
+   "shot": "full",
+   "lie": "Fairway",
+   "before": 206.1,
+   "after": 15.95,
+   "ideal": 0.957,
+   "power": 0.921,
+   "tempo": "Perfect",
+   "ratio": 3.28,
+   "read": null,
+   "result": "Hole 18Par 4  465 yd",
+   "sec": 34.7
+  },
+  {
+   "hole": 18,
+   "club": "PW",
+   "shot": "chip",
+   "lie": "Rough",
+   "before": 15.95,
+   "after": 3.41,
+   "ideal": 0.447,
+   "power": 0.452,
+   "tempo": "Good, a little quick",
+   "ratio": 3.77,
+   "read": null,
+   "result": "Hole 18Par 4  465 yd",
+   "sec": 33.2
+  },
+  {
+   "hole": 18,
+   "club": "PT",
+   "shot": "putt",
+   "lie": "Green",
+   "before": 3.41,
+   "after": 3.41,
+   "ideal": 0.69,
+   "power": 0.706,
+   "tempo": "Good, a little quick",
+   "ratio": 3.5,
+   "read": {
+    "drags": 0,
+    "taps": 0,
+    "leftDeg": 0,
+    "breakM": 0
+   },
+   "result": "Par4 strokes",
+   "sec": 27.3
+  }
+ ],
+ "holesPlayed": [
+  {
+   "hole": 17,
+   "par": 4,
+   "strokes": [
+    3
+   ]
+  },
+  {
+   "hole": 18,
+   "par": 4,
+   "strokes": [
+    4
+   ]
+  }
+ ],
+ "result": {
+  "scores": [
+   [
+    3,
+    4
+   ]
+  ],
+  "players": [
+   "You"
+  ],
+  "complete": true,
+  "holes": [
+   16,
+   17
+  ],
+  "mode": "stroke",
+  "standings": "7  (-1)"
+ },
+ "errors": [],
+ "stuck": [],
+ "timing": {
+  "bootSec": 10.711,
+  "totalMin": 6.1,
+  "shots": 7,
+  "secPerShot": 38.9
+ },
+ "scorecard": {
+  "holes": [
+   17,
+   18
+  ],
+  "scores": [
+   3,
+   4
+  ],
+  "counted": [
+   3,
+   4
+  ],
+  "summaries": [
+   3,
+   4
+  ],
+  "mismatches": [],
+  "ok": true
+ },
+ "after": {
+  "player": "You",
+  "rounds": 1,
+  "history": [
+   {
+    "id": "1795263539577-1744650208",
+    "date": 1795263539577,
+    "courseId": "augusta",
+    "mode": "stroke",
+    "holes": 2,
+    "strokes": 7,
+    "par": 8,
+    "toPar": -1,
+    "birdies": 1,
+    "putts": 2,
+    "eventId": null
+   }
+  ],
+  "daily": {},
+  "achievements": [
+   "first-round",
+   "birdie",
+   "under-par"
+  ],
+  "inProgress": false,
+  "career": null
+ },
+ "guard": {
+  "count": 0,
+  "last": null,
+  "bySystem": {}
+ },
+ "consoleErrors": [],
+ "summary": {
+  "holes": 2,
+  "strokes": 7,
+  "par": 8,
+  "putts": 2,
+  "tempo": {
+   "Good, a little slow": 1,
+   "Perfect": 2,
+   "Good, a little quick": 4
+  },
+  "stuck": 0,
+  "consoleErrors": 0,
+  "guardErrors": 0,
+  "scorecardOk": true,
+  "toPar": -1
+ }
+}

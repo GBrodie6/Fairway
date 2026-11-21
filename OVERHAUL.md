@@ -1160,3 +1160,11 @@ that cup above the green's friction); the regression tests check that every cup 
 is under its limit with gravity there under 85 percent of the green's friction, and that short
 putts at Augusta's 17th now stay within 2 m when missed. Run against the old rule, the
 three regression tests fail. The existing putting tests pass (503 tests).
+
+Verify, deploy and live check: the full verify passed on cfd83ed (503 tests, the build, 56 of
+56 smoke combinations); Vercel had no token or login; the verified build went to gh-pages
+(e72892f) and all 168 files served live matched it byte for byte. Live (`qa/proof/putting/
+live-cfd83ed/`): the live tool at 390x844 and 1366x768, whose first phone pass met a 503 from
+GitHub Pages for one model file (it loaded in the desktop pass, ten fetches after returned 200
+with the right bytes, and the rerun alone had 0 failed requests and 0 console errors), and
+Augusta's 17th and 18th played by the bot through real touch (0 stuck, 0 console errors).
