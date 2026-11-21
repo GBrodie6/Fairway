@@ -33,6 +33,7 @@ export function installProfile(app, ui) {
         h('span', {}, h('b', { text: avg == null ? '-' : fmtToPar(Math.round(avg)) }), h('small', { text: 'per 9 holes' })),
         h('span', {}, h('b', { text: `${got}/${ACHIEVEMENTS.length}` }), h('small', { text: 'achievements' })),
         h('span', {}, h('b', { text: String((s.trophies || []).length) }), h('small', { text: 'trophies' }))),
+      app.handicapCard ? app.handicapCard() : null,
       h('div', { class: 'grid2' },
         btn('Character', open('character')), btn(free ? `Skill tree (${free})` : 'Skill tree', open('skilltree'), free ? 'btn primary' : 'btn'),
         btn('Gear', open('gear')), btn('Locker', open('locker')),

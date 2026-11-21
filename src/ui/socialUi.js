@@ -282,6 +282,8 @@ export function installSocial(app, ui) {
     }
     if (app.world && app.world.ghostTrails) app.world.ghostTrails.clear();
   };
+  // A course handicap below zero is a plus handicap, written +2.
+  const chText = (ch) => (ch < 0 ? `+${-ch}` : String(ch));
   const prevExtra = screens.roundEndExtra;
   screens.roundEndExtra = () => {
     const base = prevExtra ? prevExtra() : null;
@@ -293,7 +295,7 @@ export function installSocial(app, ui) {
       h('div', { class: 'list' },
         h('div', { class: 'item' }, h('span', { class: 'muted', text: '' }), h('span', { class: 'muted', text: `You  vs  ${x.friend}` })),
         row('Gross', x.gross.me, x.gross.them),
-        x.netScores ? row(`Net (course handicaps ${x.netScores.myCh} and ${x.netScores.theirCh})`, x.netScores.me, x.netScores.them) : h('div', { class: 'item' }, h('span', { text: 'Net' }), h('span', { class: 'muted small', text: 'Needs a handicap for both of you' }))),
+        x.netScores ? row(`Net (course handicaps ${chText(x.netScores.myCh)} and ${chText(x.netScores.theirCh)})`, x.netScores.me, x.netScores.them) : h('div', { class: 'item' }, h('span', { text: 'Net' }), h('span', { class: 'muted small', text: 'Needs a handicap for both of you' }))),
       base);
   };
 

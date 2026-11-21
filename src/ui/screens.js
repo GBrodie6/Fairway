@@ -89,8 +89,10 @@ export function createScreens(root, { app, game, settings, ui, save }) {
     show('setup', () => {
       const cards = h('div', { class: 'cards' });
       for (const c of COURSES) {
+        // Your course handicap for the round as set up (9 or 18 holes; none for 3 or 6).
+        const ch = app.courseHandicapFor && (setupState.holes === 9 || setupState.holes === 18) ? app.courseHandicapFor(c.id, setupState.holes, setupState.courseId === c.id ? setupState.startHole || 1 : 1) : null;
         cards.appendChild(h('button', { class: 'card', type: 'button', 'aria-pressed': setupState.courseId === c.id ? 'true' : 'false', onclick: () => { if (setupState.courseId !== c.id) setupState.startHole = 1; setupState.courseId = c.id; screens.setup(); } },
-          h('b', { text: c.name }), h('span', { text: c.blurb || c.style || '' })));
+          h('b', { text: c.name }), h('span', { text: c.blurb || c.style || '' }), ch === null ? null : h('span', { class: 'chcap small', 'data-qa': 'course-handicap', text: `Your course handicap${setupState.holes === 9 ? ' for 9 holes' : ''}: ${ch < 0 ? `+${-ch}` : ch}` })));
       }
       const modeSeg = h('div', { class: 'seg glass', role: 'group', 'aria-label': 'Game mode' });
       for (const m of MODE_INFO) modeSeg.appendChild(h('button', { type: 'button', 'aria-pressed': setupState.mode === m.id ? 'true' : 'false', onclick: () => { setupState.mode = m.id; screens.setup(); } }, m.name));
@@ -201,6 +203,9 @@ export function createScreens(root, { app, game, settings, ui, save }) {
       });
       const tot = sc.filter(Number.isFinite).reduce((a, b) => a + b, 0);
       t.appendChild(h('tr', {}, h('td', { text: p.name }), ...cells, h('td', { text: tot ? String(tot) : '' })));
+      // Net for you (player 1) once the round is done, from your course handicap.
+      const net = i === 0 && p.kind === 'human' && sc.length === r.holes.length && sc.every(Number.isFinite) && app.netFor ? app.netFor(r, tot) : null;
+      if (net) t.appendChild(h('tr', { class: 'netrow', 'data-qa': 'net' }, h('td', { text: `Net (${net.ch < 0 ? `+${-net.ch}` : net.ch})` }), ...r.holes.map(() => h('td', { text: '' })), h('td', { text: String(net.net) })));
     });
     return h('div', { class: 'scroll-x' }, t);
   }
@@ -249,6 +254,7 @@ export function createScreens(root, { app, game, settings, ui, save }) {
       h('h2', { class: 'h center', text: 'Round complete' }),
       h('div', { class: 'big', text: headline(r, stand) }),
       h('p', { class: 'muted center', text: courseById(r.courseId).name }),
+      (() => { const g = r.scores[0].reduce((a, b) => a + (b || 0), 0); const n = r.players[0].kind === 'human' && app.netFor ? app.netFor(r, g) : null; return n ? h('p', { class: 'center', 'data-qa': 'round-net', text: `Net ${n.net} (course handicap ${n.ch < 0 ? `+${-n.ch}` : n.ch})` }) : null; })(),
       scorecardTable(r),
       screens.roundEndExtra ? screens.roundEndExtra() : null,
       app.recap && r.mode !== 'range' && r.mode !== 'ctp' ? h('div', { class: 'center', style: { marginTop: '8px' } }, btn('Round recap', () => app.recap(r), 'btn small')) : null,

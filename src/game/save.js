@@ -10,6 +10,7 @@ import { newGolfer, sanitizeGolfer, sanitizeCampaign, golferFromCareer } from '.
 import { FEATS } from './feats.js';
 import { DEFAULT_COSMETICS, sanitizeCosmetics } from './cosmetics.js';
 import { sanitizeTournament } from './tournament.js';
+import { emptyHandicap, sanitizeHandicap } from './handicap.js';
 
 export const SAVE_VERSION = 6;
 export const SAVE_KEY = 'fairway-next.save';
@@ -45,6 +46,8 @@ export function defaultSave() {
     tournament: null, trophies: [],
     // The practice ground record: sessions, bests, medals, and per-club running sums.
     range: {},
+    // The handicap: the last 20 eligible rounds' differentials and the index (game/handicap.js).
+    handicap: emptyHandicap(),
   };
 }
 export function emptyStats() {
@@ -112,6 +115,7 @@ export function sanitizeSave(s) {
   out.tournament = sanitizeTournament(s.tournament);
   out.trophies = Array.isArray(s.trophies) ? s.trophies.filter((t) => t && typeof t.name === 'string' && Number.isFinite(t.toPar)).slice(-40) : [];
   out.range = s.range && typeof s.range === 'object' && !Array.isArray(s.range) ? s.range : {};
+  out.handicap = sanitizeHandicap(s.handicap);
   const a = s.account;
   // No email is kept: an account is a username (older saves drop their email field here).
   out.account = a && typeof a === 'object' && typeof a.userId === 'string' ? { userId: a.userId, username: /^[a-z0-9_]{3,16}$/.test(a.username || '') ? a.username : '', displayName: String(a.displayName || '').slice(0, 20) } : null;

@@ -5,6 +5,11 @@
 // stick with a planned pull and push (power from the HUD's green mark, a human-like spread of
 // tempo); putts are read by dragging the aim, as a player would. The bot never calls a game
 // method to act: it only reads state through window.__fw and moves a pointer.
+// --view desktop is 1920x1080 with the mouse. --flow race, major and handicap play on the
+// build's in-memory cloud (?cloud=demo) as a verified player with friends: an 18-hole friend
+// challenge against a saved ghost, this week's major (submitted), and a 9-hole round that counts
+// for the handicap; the report adds what the round end showed and what reached the cloud.
+// --sizes 844x390,1920x1080 also lays the round-end screen out at those sizes (window resized).
 // Output: <out>/<course>-<view>.json with every shot and hole, plus screenshots.
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -12,6 +17,7 @@ import { launchBrowser, trackErrors } from './lib/browser.mjs';
 import { serveStatic } from './lib/serve.mjs';
 import { waitPhase, createPointer, swing, aimTo, clickSel } from './lib/drive.mjs';
 import { createRng } from '../src/core/rng.js';
+import { layoutAudit } from './lib/audit.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => { if (x.startsWith('--')) a.push([x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]); return a; }, []));
 const course = args.course || 'parkland';
@@ -25,9 +31,9 @@ const outDir = args.out || 'qa/bot';
 const startHole = Number(args.start || 1);
 const shotEvery = Number(args.shots || 1); // screenshot the first aim of every Nth hole
 const maxMinutes = Number(args.minutes || 90);
-const flow = args.flow || 'url'; // url | career | daily | passplay | resume
+const flow = args.flow || 'url'; // url | career | daily | passplay | resume | race | major | handicap
 const touch = view === 'portrait';
-const vp = view === 'portrait' ? { width: 390, height: 844 } : { width: 844, height: 390 };
+const vp = view === 'portrait' ? { width: 390, height: 844 } : view === 'desktop' ? { width: 1920, height: 1080 } : { width: 844, height: 390 };
 mkdirSync(path.join(outDir, 'shots'), { recursive: true });
 
 // --url plays against a deployed site instead of the local build.
@@ -82,7 +88,46 @@ let resumeAfterHoles = 0;
 
 try {
   if (flow === 'url') await boot(`&mode=${mode}&course=${course}&holes=${holes}&hole=${startHole}&seed=${hashCode(tag)}`);
-  else {
+  else if (flow === 'race' || flow === 'major' || flow === 'handicap') {
+    // The build's in-memory cloud (?cloud=demo), filled by window.__fw.demoSocial: you are a
+    // verified player with two friends whose parkland ghosts are saved.
+    await boot('&cloud=demo');
+    await page.evaluate(() => localStorage.clear());
+    await boot('&cloud=demo');
+    report.demo = await page.evaluate(() => window.__fw.demoSocial());
+    await page.evaluate(() => window.__fw.ui.screens.menu());
+    if (flow === 'handicap') {
+      // Three earlier rounds in the record (index 10.5), so this 9-hole round has a course
+      // handicap and a net score, and the index is recomputed from four.
+      await page.evaluate(() => window.__fw.app.updateSave((s) => ({ ...s, handicap: { records: [
+        { id: 'qa-1', date: 1, courseId: 'parkland', holes: 18, gross: 84, adjusted: 83, par: 72, rating: 68.9, diff: 14.1 },
+        { id: 'qa-2', date: 2, courseId: 'links', holes: 18, gross: 81, adjusted: 81, par: 72, rating: 70.1, diff: 10.9 },
+        { id: 'qa-3', date: 3, courseId: 'desert', holes: 9, gross: 41, adjusted: 41, par: 36, rating: 34.3, diff: 13.4 }], total: 3, index: null } })));
+      report.indexBefore = await page.evaluate(() => window.__fw.app.save().handicap.index);
+      await tapStarts('Quick Play');
+      await tapText('9 holes');
+      report.courseHandicapShown = await page.evaluate(() => [...document.querySelectorAll('[data-qa="course-handicap"]')].map((e) => e.textContent));
+      await snap('setup-course-handicap');
+      await tapText('Tee off');
+    } else if (flow === 'race') {
+      await tapText('Friends');
+      await page.waitForFunction(() => document.querySelector('[data-qa="friend"]'), null, { timeout: 30000 });
+      await snap('friends');
+      const r = await page.evaluate(() => { const c = [...document.querySelectorAll('[data-qa="friend"]')].find((x) => /Ana_1/.test(x.textContent)); const b = c && [...c.querySelectorAll('button')].find((x) => x.textContent === 'Challenge'); b.scrollIntoView({ block: 'center' }); const q = b.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2 }; });
+      await pointer.tap(r.x, r.y); await page.waitForTimeout(400);
+      await snap('challenge');
+      await tapText('Find their round');
+    } else {
+      await page.waitForFunction(() => { const t = document.querySelector('[data-qa="major-tile"]'); return t && /attempts left/.test(t.textContent); }, null, { timeout: 60000 });
+      report.majorTile = await page.evaluate(() => document.querySelector('[data-qa="major-tile"]').textContent);
+      await snap('major-tile');
+      await tapStarts('Weekly major');
+      await page.waitForFunction(() => [...document.querySelectorAll('#ui button')].some((b) => b.textContent.trim() === 'Play this week\'s round' && !b.disabled), null, { timeout: 60000 });
+      report.majorScreen = await page.evaluate(() => document.querySelector('.screen .sheet').innerText.split('\n').filter(Boolean).slice(0, 14));
+      await snap('major');
+      await tapText('Play this week\'s round');
+    }
+  } else {
     await boot('');
     await page.evaluate(() => localStorage.clear());
     await boot('');
@@ -198,6 +243,42 @@ try {
         await snap('round-end-xp');
       }
       report.result = await page.evaluate(() => { const r = window.__fw.game.state.round; return { scores: r.scores, players: r.players.map((p) => p.name), complete: r.complete, holes: r.holes, mode: r.mode, standings: document.querySelector('.screen .big') && document.querySelector('.screen .big').textContent }; });
+      if (flow === 'race' || flow === 'major' || flow === 'handicap') {
+        // What the round did: the round-end screen, the race and major results, the handicap
+        // record, and what reached the stand-in cloud (ghosts, rating, major entries).
+        if (flow === 'major') await page.waitForFunction(() => { const e = document.querySelector('[data-qa="major-result"]'); return e && !/Sending/.test(e.textContent); }, null, { timeout: 60000 }).catch(() => {});
+        await page.waitForTimeout(2500);
+        report.social = await page.evaluate(() => {
+          const fw = window.__fw, s = fw.app.save(), t = fw.app.demoCloud.fake.tables, me = fw.app.cloud.client.user;
+          const txt = (q) => { const e = document.querySelector(q); return e ? e.innerText.split('\n').filter(Boolean) : null; };
+          return {
+            roundEnd: txt('.screen .sheet'), race: txt('[data-qa="race-result"]') && txt('[data-qa="race-result"]').concat(txt('[data-qa="race-result"] + .list') || []), major: txt('[data-qa="major-result"]'), net: txt('[data-qa="round-net"]'),
+            handicap: { index: s.handicap.index, total: s.handicap.total, last: s.handicap.records[s.handicap.records.length - 1] || null },
+            ratingRow: (t.fairway_ratings || []).filter((r) => me && r.user_id === me.id),
+            myGhosts: (t.fairway_ghosts || []).filter((r) => me && r.user_id === me.id).map((r) => ({ kind: r.kind, key: r.key, gross: r.gross, bytes: JSON.stringify(r.data).length, holes: r.data.holes.length })),
+            majorEntries: (t.fairway_major_entries || []).map((r) => ({ week: r.week, display_name: r.display_name, gross: r.gross, attempts: r.attempts })),
+            majorRecord: s.major,
+          };
+        });
+        // The round-end screen with the part of it this flow is about in view, laid out at this
+        // size and (with --sizes) at others by resizing the window.
+        const focus = async () => page.evaluate((f) => { const e = document.querySelector(f === 'race' ? '[data-qa="race-result"]' : f === 'major' ? '[data-qa="major-result"]' : '[data-qa="round-net"]'); if (e) e.scrollIntoView({ block: 'center' }); }, flow);
+        report.layout = {};
+        const sizes = [`${vp.width}x${vp.height}`, ...(args.sizes ? String(args.sizes).split(',').filter((x) => x !== `${vp.width}x${vp.height}`) : [])];
+        for (const sz of sizes) {
+          const [w, hh] = sz.split('x').map(Number);
+          if (w !== page.viewportSize().width || hh !== page.viewportSize().height) { await page.setViewportSize({ width: w, height: hh }); await page.waitForTimeout(1200); }
+          await focus(); await page.waitForTimeout(300);
+          report.layout[sz] = await layoutAudit(page);
+          await snap(`round-end-${sz}`);
+          // The scorecard part of the same screen (the net row).
+          await page.evaluate(() => { const e = document.querySelector('[data-qa="net"]') || document.querySelector('table.card-t'); if (e) e.scrollIntoView({ block: 'center' }); });
+          await page.waitForTimeout(200);
+          await snap(`scorecard-${sz}`);
+        }
+        console.log('social', JSON.stringify(report.social).slice(0, 900));
+        console.log('layout', JSON.stringify(report.layout).slice(0, 900));
+      }
       if (flow === 'quick3') {
         report.fun = await page.evaluate(() => { const s = window.__fw.app.save(); return { counters: s.counters, quests: s.quests, season: s.season, achievements: Object.keys(s.achievements), xp: s.profile.xp }; });
         await page.waitForTimeout(400);

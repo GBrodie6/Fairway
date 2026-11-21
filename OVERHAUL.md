@@ -1224,3 +1224,51 @@ Privacy (`ui/account.js` and `public/privacy.html`): friends can see your userna
 rounds played and saved round ghosts. Delete my data removes your friends (each link is
 removed, incoming requests declined), your ghosts and your rating, then everything it removed
 before, and clears the queues on this device.
+
+
+## Friends 2: the handicap
+
+`game/handicap.js` (pure; `tests/handicap.test.js`):
+
+- Adjusted gross: each hole capped at par plus 2.
+- Differential: adjusted gross minus the course's scratch rating, rounded to 0.1. Slope is 113
+  on every course, so the usual 113 over slope factor is 1. A 9-hole round uses half the
+  rating and doubles the result: 2 x (adjusted gross - rating / 2).
+- Index: the last (up to) 20 differentials, the lowest k of them where k = max(1, floor(0.4 n)),
+  averaged, times 0.96, rounded to 0.1, capped at 54. None until 3 rounds. Below zero it is a
+  plus handicap, shown as +x.x. (k: 1 for 3 or 4 rounds, 2 for 5 to 7, 3 for 8 and 9, 4 for 10
+  to 12, 5 for 13 and 14, 6 for 15 to 17, 7 for 18 and 19, 8 for 20.)
+- Course handicap: round(index + (scratch rating - par)). For 9 holes, round(index / 2 +
+  (rating / 2 - par of that nine)).
+- Which rounds count: 9 or 18 holes in a row on a built-in course, one human playing as
+  themselves (a computer rival may be in the group; playing as a pro does not count), in
+  stroke, match, skins or the daily. Closest to the pin, the range and community holes do not.
+
+Scratch ratings (`data/courseRatings.js`, `scripts/tools/rate-courses.mjs`,
+`qa/proof/handicap/ratings.json`): `scripts/tools/rate-courses.mjs` plays the balance simulator's skilled baseline golfer (the one `npm run balance` uses: skill 0.9, Common clubs, the standard setting, no archetype perks) around each course 1000 times in normal conditions (the course's own wind, real lies), round i on the same seeds for every course, in worker threads. The rating is the mean 18-hole score rounded to 0.1. With standard deviations near 3 strokes the 95% interval of each mean is about 0.2 either side, so the ratings are good to the 0.1 they are stored at, give or take one step. A golfer of that skill is scratch by definition here: on average their differential is 0. Run the tool again if a course or the ball physics changes.
+
+| Course | Par | Mean of 1000 | SD | 95% interval | Rating |
+|---|---|---|---|---|---|
+| Parkland | 72 | 68.93 | 2.95 | 68.75 to 69.12 | 68.9 |
+| Links | 72 | 70.06 | 3.08 | 69.87 to 70.25 | 70.1 |
+| Desert | 72 | 68.62 | 2.78 | 68.44 to 68.79 | 68.6 |
+| Alpine | 72 | 70.44 | 3.20 | 70.24 to 70.64 | 70.4 |
+| Tropical | 72 | 68.66 | 2.68 | 68.49 to 68.82 | 68.7 |
+| Augusta National | 72 | 75.48 | 3.78 | 75.24 to 75.71 | 75.5 |
+| The Old Course | 72 | 73.20 | 3.27 | 72.99 to 73.40 | 73.2 |
+
+In the game (`ui/handicapUi.js`): each eligible round adds its record (date, course, holes,
+gross, adjusted gross, rating used, differential) to the save, which keeps the last 20 and the
+count of rounds ever (`save.handicap`; merged across devices by the larger count). The index
+is recomputed at once and, for game accounts, sent to `fairway_ratings` (user_id, handicap
+clamped to -10 to 54 and rounded to 0.1, rounds, updated_at), upserted on user_id; offline the
+newest rating waits on the device and goes up when back online or at the next sign-in. A
+friend's card shows that handicap and rounds.
+
+- Profile: the index (or how many rounds are still needed) and the trend of the last 20
+  differentials as bars, the ones that make the index filled.
+- Quick Play's course select: your course handicap on each course card.
+- The scorecard and the round-end screen: your net score (gross minus the course handicap for
+  the 9 or 18 holes played). A finished round's net uses the index from before that round.
+- Friend challenges: Gross or Net (Net needs a handicap for both players); the result always
+  shows both.

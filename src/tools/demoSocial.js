@@ -9,7 +9,7 @@ import { getHole, pointAt } from '../course/layout.js';
 import { buildTerrain } from '../course/terrain.js';
 
 let seq = 900;
-function addPlayer(fake, name, { verified = true } = {}) {
+export function addPlayer(fake, name, { verified = true } = {}) {
   const email = `${name.toLowerCase()}@fairway.invalid`;
   if (fake.users.has(email)) return fake.users.get(email);
   const user = { id: `u${seq++}`, email, password: 'Demo-pass-123', meta: { app: 'fairway', username: name.toLowerCase() }, app: verified ? { fairway: true } : {} };
@@ -19,7 +19,7 @@ function addPlayer(fake, name, { verified = true } = {}) {
 }
 // A plain demo ghost: the given score on each hole, its shots following the hole's center line
 // from the tee to the green in equal parts (arcs in the air, the last one rolled).
-function plainGhost(courseId, scores, { seed = 4242, tod = 'morning', wind = null, pins = 0, firm = null } = {}) {
+export function plainGhost(courseId, scores, { seed = 4242, tod = 'morning', wind = null, pins = 0, firm = null } = {}) {
   const course = courseById(courseId);
   const holes = scores.map((s, h) => {
     const hole = getHole(course, h), L = hole.length, t = buildTerrain(course, hole);

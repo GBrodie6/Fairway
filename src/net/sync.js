@@ -68,6 +68,8 @@ export function mergeSaves(a, b) {
     out.range = { ...rb, ...ra, sessions: Math.max(ra.sessions || 0, rb.sessions || 0), best: { ...(rb.best || {}) } };
     for (const [k, v] of Object.entries(ra.best || {})) out.range.best[k] = Math.max(v || 0, out.range.best[k] || 0);
   }
+  // Handicap: the record with more rounds counted (each round counts once, on one device).
+  if (a.handicap || b.handicap) out.handicap = ((a.handicap && a.handicap.total) || 0) >= ((b.handicap && b.handicap.total) || 0) ? a.handicap : b.handicap;
   out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
   return out;
 }

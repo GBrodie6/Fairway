@@ -1,0 +1,77 @@
+{
+ "method": "Mean 18-hole strokes of the balance runs' skilled baseline golfer (skill 0.9, Common clubs, standard setting, no archetype perks) in normal conditions (each course's own wind, real lies), 1000 rounds per course, round i with the same seeds on every course; rating rounded to 0.1.",
+ "rounds": 1000,
+ "skill": 0.9,
+ "courses": {
+  "parkland": {
+   "par": 72,
+   "mean": 68.933,
+   "sd": 2.95,
+   "ci95": [
+    68.75,
+    69.12
+   ],
+   "rating": 68.9
+  },
+  "links": {
+   "par": 72,
+   "mean": 70.057,
+   "sd": 3.08,
+   "ci95": [
+    69.87,
+    70.25
+   ],
+   "rating": 70.1
+  },
+  "desert": {
+   "par": 72,
+   "mean": 68.617,
+   "sd": 2.78,
+   "ci95": [
+    68.44,
+    68.79
+   ],
+   "rating": 68.6
+  },
+  "alpine": {
+   "par": 72,
+   "mean": 70.443,
+   "sd": 3.2,
+   "ci95": [
+    70.24,
+    70.64
+   ],
+   "rating": 70.4
+  },
+  "tropical": {
+   "par": 72,
+   "mean": 68.659,
+   "sd": 2.68,
+   "ci95": [
+    68.49,
+    68.82
+   ],
+   "rating": 68.7
+  },
+  "augusta": {
+   "par": 72,
+   "mean": 75.478,
+   "sd": 3.78,
+   "ci95": [
+    75.24,
+    75.71
+   ],
+   "rating": 75.5
+  },
+  "standrews": {
+   "par": 72,
+   "mean": 73.197,
+   "sd": 3.27,
+   "ci95": [
+    72.99,
+    73.4
+   ],
+   "rating": 73.2
+  }
+ }
+}

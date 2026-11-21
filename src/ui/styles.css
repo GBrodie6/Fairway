@@ -173,6 +173,14 @@ div.card { box-sizing: border-box; }
 table.card-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 table.card-t th, table.card-t td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--line); }
 table.card-t th:first-child, table.card-t td:first-child { text-align: left; }
+table.card-t tr.netrow td { opacity: 0.8; font-style: italic; }
+.card .chcap { color: var(--accent); font-weight: 600; }
+/* Profile: the handicap card and its trend of differentials. */
+.hcard { display: flex; flex-direction: column; gap: 4px; text-align: left; margin: 10px 0; }
+.hctrendwrap { display: flex; flex-direction: column; gap: 4px; }
+.hctrend { width: 100%; max-width: 320px; height: 56px; }
+.hctrend rect.used { fill: var(--accent); }
+.hctrend rect.other { fill: rgba(255, 255, 255, 0.28); }
 table.card-t .under { color: var(--accent); font-weight: 600; }
 table.card-t .over { color: var(--warm); }
 .scroll-x { overflow-x: auto; }
