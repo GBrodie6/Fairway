@@ -9,6 +9,11 @@
 //             offline it stays queued and is retried later, so offline play never blocks
 import { messageFor } from './supabase.js';
 import { TABLES, RPCS, LEVEL_TABLES } from './tables.js';
+import { deleteSocial } from './social.js';
+
+// Other things waiting on this device to be sent (handicap rating, ghosts, major rounds): gone
+// with Delete my data.
+export const DEVICE_QUEUES = ['fairway-next.ratingqueue', 'fairway-next.ghostqueue', 'fairway-next.majorqueue'];
 
 export const BACKUP_KEY = 'fairway-next.backups';
 export const QUEUE_KEY = 'fairway-next.syncqueue';
@@ -229,6 +234,9 @@ export function createSync({ client, getSave, applySave, storage, now = () => Da
   sync.deleteEverything = async (freshSave) => {
     if (client.configured && client.user) {
       const id = encodeURIComponent(client.user.id);
+      // Friends, ghosts and the handicap rating first (net/social.js), while the account exists.
+      const so = await deleteSocial(client);
+      if (so.error) return { error: so.error, message: so.text || messageFor(so.error) };
       for (const [table, q] of [[TABLES.scores, `user_id=eq.${id}`], [TABLES.saves, `user_id=eq.${id}`], [TABLES.profiles, `id=eq.${id}`], [LEVEL_TABLES.levels, `user_id=eq.${id}`]]) {
         const d = await client.remove(table, q);
         if (d.error) return { error: d.error, message: messageFor(d.error) };
@@ -238,7 +246,7 @@ export function createSync({ client, getSave, applySave, storage, now = () => Da
       // The account is gone, so there is nothing to sign out of on the server.
       await client.signOut({ local: true });
     }
-    try { storage.removeItem(BACKUP_KEY); storage.removeItem(QUEUE_KEY); } catch { /* ignore */ }
+    try { for (const k of [BACKUP_KEY, QUEUE_KEY, ...DEVICE_QUEUES]) storage.removeItem(k); } catch { /* ignore */ }
     if (timer) { clearTimer(timer); timer = null; }
     sync.lastSync = 0;
     applySave(freshSave, 'deleted');

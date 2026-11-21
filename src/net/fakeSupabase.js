@@ -132,6 +132,7 @@ export function createFakeSupabase({ now = () => Date.now(), tokenTtl = 3600, di
       for (const t of Object.keys(tables)) tables[t] = tables[t].filter((r) => r[OWNER[t] || 'user_id'] !== who.userId);
       for (const [email, user] of users) if (user.id === who.userId) users.delete(email);
       for (const [t, rec] of tokens) if (rec.userId === who.userId) tokens.delete(t);
+      if (extra.onDeleteUser) extra.onDeleteUser(who.userId);
       return json(200, null);
     }
     // --- community holes: like (toggle), report (once each; hidden at 5), played ---

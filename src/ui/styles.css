@@ -140,6 +140,17 @@ h3.h { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform
 .btn[disabled] { opacity: 0.45; }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid2 > .span2 { grid-column: 1 / -1; }
+/* Friends: the add field (label above, the name and Add in one row), friend and request cards. */
+.friends .field.addfield { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.friends .addrow { display: flex; gap: 8px; align-items: center; }
+.friends .addrow input { flex: 1 1 auto; min-width: 0; min-height: 44px; }
+.card.fcard { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; text-align: left; min-width: 0; }
+.card.fcard span { display: block; }
+.card.fcard .row.wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.card.fcard .row.wrap .btn { flex: 1 1 auto; min-height: 44px; }
+/* Cards that are blocks (not buttons) size with their padding, like the button cards do. */
+div.card { box-sizing: border-box; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .card { padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line) !important; text-align: left; min-height: 74px; display: block; width: 100%; }
 .card[aria-pressed="true"] { background: rgba(194, 229, 138, 0.2); border-color: var(--accent) !important; }

@@ -4,6 +4,7 @@ import { COURSES, courseById, isLevelCourse } from '../course/courses.js';
 import { SURFACES } from '../physics/surfaces.js';
 import { maxStrokes, isGir, matchPlayStatus, skinsResult, strokeTotals, closestToPin } from './scoring.js';
 import { clamp } from '../core/math.js';
+import { WIND_BANDS } from './roundConditions.js';
 
 export const ROUND_VERSION = 1;
 export const MODES = Object.freeze({
@@ -37,14 +38,16 @@ function proFields(p) {
   return out;
 }
 
-export function createRound({ courseId = COURSES[0].id, mode = 'stroke', holeCount = 18, startHole = 1, holes, players, seed = 1, tod = 'morning', pinSet = 0, eventId = null } = {}) {
+// pinSet, windBand and firm: a round's own conditions (the weekly major and ghost races share
+// them); 0 and null play the course as it is.
+export function createRound({ courseId = COURSES[0].id, mode = 'stroke', holeCount = 18, startHole = 1, holes, players, seed = 1, tod = 'morning', pinSet = 0, windBand = null, firm = null, eventId = null } = {}) {
   const m = modeById(mode);
   const course = courseById(courseId);
   const list = (players && players.length ? players : [{ id: 'p1', name: 'Player', kind: 'human' }]).slice(0, m.maxPlayers);
   const holeList = holes && holes.length ? holes.slice() : holesFor(course.id, m.id, holeCount, startHole);
   const n = list.length;
   return {
-    v: ROUND_VERSION, courseId: course.id, mode: m.id, holes: holeList, seed: seed >>> 0, tod, pinSet, eventId,
+    v: ROUND_VERSION, courseId: course.id, mode: m.id, holes: holeList, seed: seed >>> 0, tod, pinSet: Number.isInteger(pinSet) && pinSet >= 0 && pinSet <= 7 ? pinSet : 0, windBand: WIND_BANDS.includes(windBand) ? windBand : null, firm: Number.isFinite(firm) && firm >= 0.8 && firm <= 1.4 ? firm : null, eventId,
     players: list.map((p, i) => ({ id: p.id || 'p' + (i + 1), name: String(p.name || 'Player ' + (i + 1)).slice(0, 18), kind: p.kind === 'ai' ? 'ai' : 'human', skill: clamp(Number(p.skill) || 0.6, 0, 1), handed: p.handed === 'left' ? 'left' : 'right', ball: p.ball || '#ffffff', ...proFields(p) })),
     hole: 0, turn: 0,
     scores: Array.from({ length: n }, () => []),

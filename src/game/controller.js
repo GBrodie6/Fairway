@@ -9,6 +9,7 @@ import { simulateShot, samplePath, BALL_RADIUS } from '../physics/ball.js';
 import { CLUBS, PUTTER } from '../physics/clubs.js';
 import { SURFACES, SURFACE_NAMES } from '../physics/surfaces.js';
 import { createWind, rollWind, windRelative } from '../physics/wind.js';
+import { windForBand } from './roundConditions.js';
 import { createRng } from '../core/rng.js';
 import { clamp, headingTo, wrapAngle, DEG, YARD, MPH } from '../core/math.js';
 import { clampAim } from '../physics/aim.js';
@@ -80,11 +81,12 @@ export function createGame(app) {
     const holeIdx = currentHoleIndex(r);
     const w = W();
     if (w.todId !== r.tod) w.setTimeOfDay(r.tod);
-    await w.loadHole(r.courseId, holeIdx + 1);
+    await w.loadHole(r.courseId, holeIdx + 1, { pinSet: r.pinSet, firmness: r.firm });
     const t = w.terrain;
-    // Wind for this hole: seeded by the round and the hole, so a shared round sees the same wind.
+    // Wind for this hole: seeded by the round and the hole, so a shared round sees the same wind
+    // (a round with a wind band, the weekly major's, draws from that part of the course's range).
     const wr = createRng((r.seed * 31 + holeIdx * 977) >>> 0);
-    const spec = rollWind(wr, courseById(r.courseId).wind);
+    const spec = rollWind(wr, r.windBand ? windForBand(courseById(r.courseId).wind, r.windBand) : courseById(r.courseId).wind);
     state.wind = createWind(spec);
     state.windInfo = { speedMph: spec.speedMph, dir: spec.dir };
     state.wind.vector(wv);

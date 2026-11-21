@@ -59,6 +59,9 @@ export function installHooks(app) {
     },
     // The course map's label boxes, control boxes and usable area (ui/courseMap.js), or null.
     courseMapBoxes() { const cm = app.ui && app.ui.courseMap; return cm && cm.open ? cm.boxes() : null; },
+    // ?cloud=demo only: players, friend links, ratings and ghosts in the in-memory stand-in,
+    // and this tab signed in as a verified player (tools/demoSocial.js).
+    async demoSocial(opts) { if (!app.demoCloud) return { error: 'not demo' }; const m = await import('./demoSocial.js'); return m.seedDemoSocial(app, opts); },
     // The other holes drawn around this one (render/scenery.js), or null when off.
     sceneryStats() { const w = app.world; return w && w.scenery ? { ...w.scenery.stats(), buildMs: +w.sceneryMs.toFixed(1), outerMs: +(w.terrainView.outerMs || 0).toFixed(1) } : null; },
     // Screen boxes for the layout check: every visible HUD control, the ball, the swing zone,

@@ -23,3 +23,25 @@ export const LEVEL_RPCS = Object.freeze({
   report: 'fairway_level_report', // (p_level uuid, p_reason text)
   played: 'fairway_level_played', // (p_level uuid)
 });
+// Friends, handicaps, ghosts and the weekly major (all for verified players only).
+// fairway_ratings (user_id, handicap -10 to 54, rounds, updated_at): own row only.
+// fairway_ghosts (user_id, kind 'major' | 'round', key up to 40 characters, gross, data under
+// 20 KB): own rows only, at most 60 a player. fairway_major_entries and fairway_major_results
+// are read with named columns only (never select *, never user_id).
+export const SOCIAL_TABLES = Object.freeze({
+  ratings: 'fairway_ratings',
+  ghosts: 'fairway_ghosts',
+  majorEntries: 'fairway_major_entries',
+  majorResults: 'fairway_major_results',
+});
+export const SOCIAL_RPCS = Object.freeze({
+  friendRequest: 'fairway_friend_request', // (p_username) -> 'requested' | 'already requested' | 'already friends' | 'accepted'
+  friendRespond: 'fairway_friend_respond', // (p_username, p_accept, p_block default false)
+  friendRemove: 'fairway_friend_remove', // (p_username)
+  myFriends: 'fairway_my_friends', // () -> rows: name, status, direction, handicap, rounds, since
+  getGhost: 'fairway_get_ghost', // (p_username, p_kind, p_key) -> { gross, data } | null, friends only
+  currentWeek: 'fairway_current_week', // () -> '2026-W47'
+  majorInfo: 'fairway_major_info', // () -> { week, seconds_left }
+  majorSubmit: 'fairway_major_submit', // (p_holes jsonb: 18 integers 1 to 12) -> { week, gross, attempts }
+  majorFinalize: 'fairway_major_finalize', // (p_week) fills a finished week's results once
+});

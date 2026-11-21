@@ -76,8 +76,9 @@ export function createScreens(root, { app, game, settings, ui, save }) {
         screens.registry.daily ? big('Daily', claim ? `Today's challenge. ${claim} quest${claim === 1 ? '' : 's'} to claim` : 'Challenge, quests, this week', () => screens.registry.daily()) : null,
         screens.registry.profile ? big('Profile', pts ? `${pts} skill point${pts === 1 ? '' : 's'} to spend` : 'Golfer, gear, achievements', () => screens.registry.profile()) : null,
         h('div', { class: 'grid2' },
-          screens.registry.settings ? btn('Settings', () => screens.registry.settings()) : null,
-          screens.registry.leaderboards ? btn('Leaderboards', () => screens.registry.leaderboards()) : null)),
+          screens.registry.friends ? btn('Friends', () => screens.registry.friends()) : null,
+          screens.registry.leaderboards ? btn('Leaderboards', () => screens.registry.leaderboards()) : null,
+          screens.registry.settings ? btn('Settings', () => screens.registry.settings(), 'btn span2') : null)),
     );
   }, { modal: true });
 

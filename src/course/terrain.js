@@ -71,7 +71,9 @@ export function maxCupSlopeFor(course) {
   return CUP_MAX_SLOPE / Math.max(1, courseConditions(course).greenSpeed);
 }
 
-export function buildTerrain(course, hole, { pinIndex } = {}) {
+// options: pinIndex (which of the hole's pins), conditions (a round's own firmness or green
+// speed over the course's, e.g. the weekly major's; the cup rule keeps the course's own).
+export function buildTerrain(course, hole, { pinIndex, conditions } = {}) {
   const th = course.theme;
   const { line, bounds, green } = hole;
   const total = hole.length;
@@ -600,8 +602,9 @@ export function buildTerrain(course, hole, { pinIndex } = {}) {
   // Physics environment for simulateShot. wind and cup are filled in by the caller.
   // Course conditions (green speed, firmness): only courses that set them pass a surface
   // lookup to the ball; every other course uses the base table untouched.
-  const props = conditionedProps(courseConditions(course));
-  terrain.conditions = courseConditions(course);
+  const cond = courseConditions(conditions ? { ...course, conditions: { ...(course.conditions || {}), ...conditions } } : course);
+  const props = conditionedProps(cond);
+  terrain.conditions = cond;
   terrain.env = (extra = {}) => ({
     heightAt, normalAt, surfaceAt, isOutOfBounds, bounds: terrain.bounds,
     waterLevel: -Infinity, cup: terrain.pin, ...(props ? { props } : {}), ...extra,

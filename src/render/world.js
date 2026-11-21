@@ -19,6 +19,7 @@ import { createScenery, sceneryFootprint } from './scenery.js';
 import { createBallView } from './ballView.js';
 import { createCameraRig } from './cameras.js';
 import { createOverlays } from './overlays.js';
+import { createGhostTrails } from './ghostTrails.js';
 import { createClubView } from './clubView.js';
 import { createRangeProps } from './rangeProps.js';
 import { DEG, clamp } from '../core/math.js';
@@ -72,6 +73,12 @@ export function createWorld(engine, { courseId, todId, hole = 1, assets, otherHo
   world.rangeProps = createRangeProps(world, engine);
   scene.add(world.rangeProps.group);
   world.systems.push(world.rangeProps);
+  // A friend's ghost shots on the hole in play (filled by the friends UI, cleared per hole).
+  world.ghostTrails = createGhostTrails();
+  scene.add(world.ghostTrails.group);
+  world.systems.push(world.ghostTrails);
+  // Translucent, so it stays out of the AO pass like the far scenery.
+  if (engine.post && engine.post.state && engine.post.state.noAo) engine.post.state.noAo.add(world.ghostTrails.group);
   // The first-person club. The UI supplies what it should show through world.clubSource.
   world.club = createClubView(world);
   scene.add(world.club.group);
@@ -129,12 +136,15 @@ export function createWorld(engine, { courseId, todId, hole = 1, assets, otherHo
   };
 
   // --- hole loading ---
-  world.loadHole = async (cId, holeNumber) => {
+  // opts: pinSet (shifts every hole to another of its pins), firmness (a round's own, within
+  // the course conditions' limits). Both default to the course as it is.
+  world.loadHole = async (cId, holeNumber, opts = {}) => {
     const course = courseById(cId);
     const index = clamp(Math.round(fin(holeNumber, 1)) - 1, 0, 17);
     const t0 = performance.now();
     const holeData = getHole(course, index);
-    const terrain = buildTerrain(course, holeData);
+    const pinSet = Number.isInteger(opts.pinSet) && opts.pinSet > 0 ? opts.pinSet : 0;
+    const terrain = buildTerrain(course, holeData, { pinIndex: pinSet ? holeData.pinIndex + pinSet : undefined, conditions: Number.isFinite(opts.firmness) ? { firmness: opts.firmness } : undefined });
     world.buildMs = performance.now() - t0;
     if (world.terrainView) { scene.remove(world.terrainView.group); world.terrainView.dispose(); }
     dropScenery();

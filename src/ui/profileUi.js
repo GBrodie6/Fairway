@@ -39,7 +39,8 @@ export function installProfile(app, ui) {
         btn('Achievements', open('feats')), btn('Stats and history', open('stats')),
         btn('Quests', open('quests')), btn('Season track', open('season')),
         btn('Tournaments and trophies', open('tournament')), btn('Leaderboards', open('leaderboards')),
-        btn(app.cloud && app.cloud.client.user ? 'Account' : 'Account (optional)', open('account')), btn('Privacy', open('privacy'))),
+        btn('Friends', open('friends')), btn('Privacy', open('privacy')),
+        btn(app.cloud && app.cloud.client.user ? 'Account' : 'Account (optional)', open('account'), 'btn span2')),
       h('div', { class: 'stack', style: { marginTop: '12px' } }, btn('Back', () => screens.menu())));
   }));
 }

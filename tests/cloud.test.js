@@ -217,9 +217,12 @@ describe('delete', () => {
     env.fake.calls.length = 0;
     const r = await env.sync.deleteEverything(defaultSave());
     expect(r.data).toBe(true);
-    // The order: scores, saves, profiles, then the procedure, then sign out.
+    // The order: friends, ghosts and the rating (net/social.js; this stand-in has no friends
+    // tables, so those answer 404 and hold nothing), then scores, saves, profiles, the
+    // procedure, and sign out.
     const seq = env.fake.calls.map((c) => `${c.method} ${c.path}${c.method === 'DELETE' ? c.search : ''}`);
     expect(seq).toEqual([
+      'POST /rest/v1/rpc/fairway_my_friends', `DELETE /rest/v1/fairway_ghosts?user_id=eq.${id}`, `DELETE /rest/v1/fairway_ratings?user_id=eq.${id}`,
       `DELETE /rest/v1/${T.scores}?user_id=eq.${id}`, `DELETE /rest/v1/${T.saves}?user_id=eq.${id}`, `DELETE /rest/v1/${T.profiles}?id=eq.${id}`, `DELETE /rest/v1/fairway_levels?user_id=eq.${id}`,
       `POST /rest/v1/rpc/${RPCS.deleteMyAccount}`,
     ]);

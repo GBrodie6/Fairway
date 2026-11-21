@@ -1168,3 +1168,59 @@ live-cfd83ed/`): the live tool at 390x844 and 1366x768, whose first phone pass m
 GitHub Pages for one model file (it loaded in the desktop pass, ten fetches after returned 200
 with the right bytes, and the rerun alone had 0 failed requests and 0 console errors), and
 Augusta's 17th and 18th played by the bot through real touch (0 stuck, 0 console errors).
+
+## Friends 1: friends, ghosts and friend challenges
+
+The database was ready (no SQL from this side). The contract the game follows:
+
+- Only verified players (the robot check's `app_metadata.fairway` flag) can use any of it.
+  Guests, builds without cloud sync and accounts made outside the game get a plain message
+  and no request leaves the device (`net/social.js`, `socialAccess`).
+- `fairway_friend_request(p_username)` returns requested, already requested, already friends or
+  accepted (accepted when the other player had already asked). `fairway_friend_respond
+  (p_username, p_accept, p_block)`, `fairway_friend_remove(p_username)`,
+  `fairway_my_friends()` (name, status, direction, handicap, rounds, since). Usernames are the
+  display names, unique without case; only 3 to 16 letters, numbers or _ are ever sent.
+- `fairway_ghosts` (user_id, kind 'round' or 'major', key up to 40 characters, gross, data
+  under 20 KB): own rows, at most 60. `fairway_get_ghost(p_username, p_kind, p_key)` returns
+  { gross, data } or null, friends only.
+- Server errors are mapped to plain messages (`socialError`): player not found, that is you,
+  too many requests today, friend list is full, no request, not friends, no attempts left this
+  week, bad round, week not finished, not allowed. Raw error text is never shown.
+
+Screens (`ui/socialUi.js`), from the main menu (Friends) and from Profile:
+
+- Add a friend by username (the only thing typed anywhere; no chat, no free text), an inbox of
+  incoming requests with Accept, Decline, and Decline and block, the requests you sent, and the
+  friend list: each card shows the username, the handicap (or "No handicap yet") and the
+  rounds played, with Challenge and Remove (Remove asks first).
+- Copy my invite link: the page with `#friend=<username>`. Opening it shows "Add <name> as a
+  friend?" once signed in to a game account; before that it offers sign-in and asks again after.
+- Offline, every friend action says "You are offline. Friends need a connection, and nothing was
+  saved to send later." and nothing is queued.
+
+Ghosts (`game/ghost.js`): at the end of every 18-hole round from the 1st on a built-in course
+(one human), the round is encoded and kept if it is your best for that course (kind 'round',
+key the course id; a weekly major round is kind 'major', key the week). Per shot: the club,
+start and end, and 8 points of its flight, all in 0.1 m steps in the hole's own coordinates;
+a round of 4 shots a hole is about 12 KB, and if one would pass 19,000 bytes the later holes
+drop to 4 points, then to start and end only. The ghost carries its round's seed (the wind on
+each hole), time of day, and wind band, pin set and firmness when the round had them, so a race
+plays the same conditions. Ghosts wait on the device (best per course) until they can be sent.
+
+Friend challenges: pick a friend, a built-in course (or this week's major) and Gross or Net.
+Their saved round plays beside yours: their shots are violet translucent trails on each hole
+(`render/ghostTrails.js`, kept out of shadows and the AO pass), their score on the hole in the
+lower third once you are over the ball, and the race so far on each hole summary. At the end
+the round-end screen compares gross and net (course handicaps) and names the winner, by net
+when Net was chosen and both players have a handicap.
+
+The round's conditions (`game/roundConditions.js`, `game/round.js`): a round can carry a wind
+band (a narrower part of the course's own wind range), a pin set (each hole moves to another of
+its pins) and a firmness (the existing course-conditions multiplier); without them a round plays
+the course as before. Nothing in the ball physics, the swing or the carry changed.
+
+Privacy (`ui/account.js` and `public/privacy.html`): friends can see your username, handicap,
+rounds played and saved round ghosts. Delete my data removes your friends (each link is
+removed, incoming requests declined), your ghosts and your rating, then everything it removed
+before, and clears the queues on this device.
