@@ -4,6 +4,7 @@
 import { proChooser } from './prosUi.js';
 import { proById, proPlayer, proProfile } from '../game/pros.js';
 import { h } from './dom.js';
+import { createMenuMotion } from './menuMotion.js';
 import { COURSES, courseById } from '../course/courses.js';
 import { TOD_ORDER, TOD } from '../render/timeOfDay.js';
 import { scoreName } from '../game/scoring.js';
@@ -26,9 +27,11 @@ export function createScreens(root, { app, game, settings, ui, save }) {
   const stack = [];
   const screens = { layer, registry: {} };
 
-  function show(name, build, { modal = true } = {}) {
+  const motion = createMenuMotion(layer);
+  function show(name, build, { modal = true, back = false } = {}) {
     layer.textContent = '';
     layer.appendChild(build());
+    motion.enter(name, back);
     layer.classList.remove('off');
     layer.setAttribute('aria-hidden', 'false');
     ui.modal = modal ? name : null;
@@ -44,13 +47,14 @@ export function createScreens(root, { app, game, settings, ui, save }) {
     layer.textContent = '';
     ui.modal = null;
     stack.length = 0;
+    motion.leave();
   }
   screens.hide = hide;
   screens.show = show;
   screens.back = () => {
     stack.pop();
     const prev = stack.pop();
-    if (prev) show(prev.name, prev.build, prev);
+    if (prev) show(prev.name, prev.build, { ...prev, back: true });
     else if (game.state.round) hide();
     else screens.menu();
   };
