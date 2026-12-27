@@ -713,3 +713,42 @@ html.desk.padbar-on .sheet.editor .lvcanvas { height: min(calc((100vh - 90px - 6
 .fun .swatch i.frame { width: 26px; height: 26px; border-radius: 8px; border: 4px solid; background: transparent; }
 .fun .swatch i.banner { width: 44px; height: 16px; border-radius: 4px; }
 /* end of the weekly major */
+/* Menu motion (ui/menuMotion.js). Direction comes from data-enter on the screen layer. */
+:where(.btn, button.card, .seg button) { position: relative; }
+.pressring { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px solid var(--accent); pointer-events: none; animation: pressring 0.46s ease-out both; }
+.btn.primary .pressring { border-color: var(--accent-ink); }
+@keyframes pressring { from { scale: 0.2; opacity: 0.85; } to { scale: 1.3; opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduced-motion) .screen[data-enter] > .sheet { --from: 1; animation: sheet-enter 0.42s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  html:not(.reduced-motion) .screen[data-enter="back"] > .sheet { --from: -1; }
+  @keyframes sheet-enter { from { opacity: 0; translate: calc(var(--from) * 56px) 0; } }
+  html:not(.reduced-motion) .screen[data-enter] .title { animation: title-track 0.9s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  @keyframes title-track { from { letter-spacing: 0.02em; opacity: 0; } }
+  html:not(.reduced-motion) .screen[data-enter] :is(.stack > *, .cards > *, .list > .item, .grid2 > *) { animation: item-rise 0.4s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  .screen[data-enter] :is(.stack, .cards, .list, .grid2) > :nth-child(2) { animation-delay: 0.04s; }
+  .screen[data-enter] :is(.stack, .cards, .list, .grid2) > :nth-child(3) { animation-delay: 0.08s; }
+  .screen[data-enter] :is(.stack, .cards, .list, .grid2) > :nth-child(4) { animation-delay: 0.12s; }
+  .screen[data-enter] :is(.stack, .cards, .list, .grid2) > :nth-child(n + 5) { animation-delay: 0.16s; }
+  @keyframes item-rise { from { opacity: 0; translate: 0 18px; } }
+  html:not(.reduced-motion) .screen[data-enter] .big { animation: big-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) 0.12s backwards; }
+  @keyframes big-pop { from { opacity: 0; scale: 0.7; } }
+  html:not(.reduced-motion) .screen[data-enter] .statbar i { animation: bar-grow 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) 0.15s backwards; }
+  @keyframes bar-grow { from { width: 0; } }
+
+  html:not(.reduced-motion) .btn { transition: scale 0.14s, background-color 0.18s, border-color 0.18s; }
+  html:not(.reduced-motion) .btn:active { scale: 0.98; }
+  html:not(.reduced-motion) :is(.card, .seg button) { transition: background-color 0.2s, border-color 0.2s, color 0.2s, rotate 0.16s ease-out; }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* The sheet floats a little over the course as the mouse moves. */
+    html:not(.reduced-motion) .screen > .sheet { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -9px)); transition: transform 0.3s ease-out; }
+    .cards { perspective: 900px; }
+    html:not(.reduced-motion) :is(button.card, .menu-btn:not(.primary)):hover { background-image: radial-gradient(170px circle at var(--lx, 50%) var(--ly, 50%), rgba(194, 229, 138, 0.2), transparent 75%); }
+  }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Long sheets: rows settle as they scroll in. */
+    html:not(.reduced-motion) .screen:not([data-enter]) :is(.list > .item, .field, .cards > .card) { animation: row-settle linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes row-settle { from { opacity: 0.25; translate: 0 14px; } }
+  }
+}
+/* end of menu motion */
